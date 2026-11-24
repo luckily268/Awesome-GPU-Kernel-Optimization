@@ -6,13 +6,15 @@ This repository catalogs LLM-based deep learning kernel generation and optimizat
 
 **[Survey PDF](./Recent%20Advances%20in%20Deep%20Learning%20Kernel%20OptimizationUsing%20Large%20Language%20Models.pdf)** · **[Kernel Atlas — Interactive Literature Map](https://luckily268.github.io/kernel-atlas/)** · **[Contributing](./CONTRIBUTING.md)**
 
-**README updated:** October 19, 2026  
+**README updated:** November 24, 2026  
 **Survey search cutoff:** October 10, 2026  
-**Study window:** February 1, 2025 – October 10, 2026, based on first public availability.
+**Survey study window:** February 1, 2025 – October 10, 2026, based on first public availability.
 
 ## Overview
 
-The current survey includes **76 independent primary studies**: **70 scholarly papers/preprints and 6 standalone first-party technical studies**. Its catalog contains **16 benchmark studies** and **62 method studies**; AI CUDA Engineer / robust-kbench and AscendKernelGen / NPUKernelBench appear in both roles and are counted once in the 76-study corpus.
+The linked survey includes **76 independent primary studies**: **70 scholarly papers/preprints and 6 standalone first-party technical studies**. Its catalog contains **16 benchmark studies** and **62 method studies**; AI CUDA Engineer / robust-kbench and AscendKernelGen / NPUKernelBench appear in both roles and are counted once in the 76-study corpus.
+
+This README is a living catalog. The November 24 update adds selected work appearing after the survey cutoff and earlier work absent from the previous README. These additions have not been incorporated into the linked survey PDF, replication package or interactive literature map; the corpus statistics above refer to the survey snapshot only. The repository update is not a new systematic-search cutoff.
 
 The survey addresses two research questions:
 
@@ -23,9 +25,10 @@ The roadmap combines their findings with established GPU optimization expertise,
 
 ### Reading the catalog
 
-- Groupings follow the current survey: **six benchmark categories** and **four method categories**.
+- The core organization follows the survey: **six benchmark categories** and **four method categories**. Additional sections cover verification, profiling tools and empirical studies.
 - For CUDA and high-level DSL methods, subcategories identify the primary methodological focus. Hardware and backend scope define the subcategories for alternative-accelerator and cross-platform methods. A training-based approach can also use multiple agents.
-- Years follow the survey timeline, rather than the year of a later conference publication. Task counts describe the surveyed benchmark releases and may differ from newer upstream versions.
+- Years refer to the initial public release rather than a later conference publication. Original benchmark task counts describe the surveyed releases; added entries describe the linked releases and may change upstream.
+- Entries marked **†** were added in the November 24 repository update. This includes both post-cutoff work and earlier additions; the marker does not indicate publication date or inclusion in the survey corpus.
 - Work names link to papers, technical posts or official project pages. **Resources** provides identified first-party code, model, dataset or project links. A dash means no additional link is listed here; it does not establish that a project is closed source. A repository link alone does not imply that the full method is released.
 - Versioned links preserve surveyed names when later paper revisions change them, including KernelBand, ARGUS and KLineage. Distinct projects named **Kernel Foundry** and **KernelFoundry** are identified by author.
 
@@ -33,6 +36,8 @@ The roadmap combines their findings with established GPU optimization expertise,
 
 - [Evaluation Benchmarks](#evaluation-benchmarks)
 - [Kernel Generation and Optimization Techniques](#kernel-generation-and-optimization-techniques)
+- [Verification and Profiling Tools](#verification-and-profiling-tools)
+- [Empirical Studies](#empirical-studies)
 - [Evaluation Dimensions](#evaluation-dimensions)
 - [Research Roadmap](#research-roadmap)
 - [Related Surveys and Background](#related-surveys-and-background)
@@ -43,7 +48,7 @@ The roadmap combines their findings with established GPU optimization expertise,
 
 ## Evaluation Benchmarks
 
-The six categories below follow Section 4.1 of the survey. Their boundaries reflect evaluation focus as well as programming abstraction: for example, D2K-Bench is discussed in the CUDA-centric group while evaluating Triton implementations on NVIDIA hardware.
+The six categories below retain the organization of Section 4.1 of the survey and include subsequent repository additions. Their boundaries reflect evaluation focus as well as programming abstraction: for example, D2K-Bench is discussed in the CUDA-centric group while evaluating Triton implementations on NVIDIA hardware.
 
 ### CUDA-Centric Benchmarks
 
@@ -64,6 +69,7 @@ The six categories below follow Section 4.1 of the survey. Their boundaries refl
 | 2025 | [TritonBench](https://aclanthology.org/2025.findings-acl.1183/) | Triton operator generation; 350 tasks across the two channels summarized in the survey | — |
 | 2025 | [BackendBench](https://github.com/meta-pytorch/BackendBench) | PyTorch backend correctness and performance under practical operator workloads | [Code](https://github.com/meta-pytorch/BackendBench) |
 | 2026 | [KernelBenchX](https://arxiv.org/abs/2605.04956) | 176 tasks / 15 structural categories; correctness, robustness and hardware efficiency | [Code](https://github.com/BonnieW05/KernelBenchX) |
+| 2026 | [MetaKernelBench](https://arxiv.org/abs/2610.05014) **†** | 74 paired CuTe DSL/TIRx problems; measures same-problem cross-DSL transfer of distilled optimization skills under matched budgets | — |
 
 ### Alternative Accelerator Benchmarks
 
@@ -72,18 +78,21 @@ The six categories below follow Section 4.1 of the survey. Their boundaries refl
 | 2025 | [NPUEval](https://arxiv.org/abs/2507.14403) | Vectorized kernel generation for AMD NPUs; correctness and cycle-level performance | [Code](https://github.com/AMDResearch/NPUEval) |
 | 2026 | [NPUKernelBench](https://arxiv.org/abs/2601.07160) | 158 AscendC tasks; device-only and host–device generation on Ascend NPUs | [Benchmark](https://github.com/weich97/NPUKernelBench) · [Models](https://huggingface.co/AscendKernelGen) |
 | 2026 | [AgentKernelArena](https://arxiv.org/abs/2605.16819) | 196 HIP/Triton/PyTorch tasks; complete agents and unseen-configuration generalization | — |
+| 2026 | [AscendGYM](https://arxiv.org/abs/2611.17621) **†** | 48 kernels across three difficulty levels; real-workload shapes and dtypes; model/harness evaluation and Speedup-Token Score | [Code / benchmark](https://github.com/SLAI-AITP/AscendGYM) |
 
 ### Cross-Platform Benchmarks
 
 | Year | Work | Focus | Resources |
 |---|---|---|---|
 | 2025 | [MultiKernelBench](https://arxiv.org/abs/2507.17773) | 285 operators with CUDA, AscendC and Pallas backends in the surveyed release | [Code](https://github.com/wzzll123/MultiKernelBench) |
+| 2026 | [EdgeKernelBench](https://arxiv.org/abs/2610.24648) **†** | Unified-IR evaluation across heterogeneous edge backends, from individual operators to compact model graphs; paired with LEKA | — |
 
 ### Production Benchmarks
 
 | Year | Work | Focus | Resources |
 |---|---|---|---|
 | 2026 | [FlashInfer-Bench](https://arxiv.org/abs/2601.00227) | Serving-trace workloads, continuous evaluation and deployment-oriented kernel substitution | [Code](https://github.com/flashinfer-ai/flashinfer-bench) |
+| 2026 | [Atrex-Bench](https://arxiv.org/abs/2607.14541) **†** | 30 operators / 440 shapes from production inference traces; serving-time importance weights and per-problem roofline ceilings | [Benchmark](https://github.com/alibaba/atrex-bench) |
 
 ### Unseen-ISA Adaptation Benchmarks
 
@@ -93,7 +102,7 @@ The six categories below follow Section 4.1 of the survey. Their boundaries refl
 
 ## Kernel Generation and Optimization Techniques
 
-The four categories below follow Section 5.1 and Table 5 of the survey. They contain **30 CUDA-centric methods, 15 high-level DSL methods, 8 alternative-accelerator methods and 9 cross-platform/multi-backend methods**. Works are listed once by their primary focus, even when they support additional backends or combine search, training and agent orchestration.
+The four categories below retain the organization of Section 5.1 and Table 5 of the survey. The survey snapshot contains **30 CUDA-centric methods, 15 high-level DSL methods, 8 alternative-accelerator methods and 9 cross-platform/multi-backend methods**; entries marked **†** are additional repository listings. Works are listed once by their primary focus, even when they support additional backends or combine search, training and agent orchestration.
 
 ### 1. CUDA-Centric Kernel Optimization
 
@@ -108,6 +117,8 @@ The four categories below follow Section 5.1 and Table 5 of the survey. They con
 | 2026 | [OptiML](https://arxiv.org/abs/2602.12305) | CUDA synthesis followed by profiler-guided Monte Carlo tree search | — |
 | 2026 | [K-Search](https://arxiv.org/abs/2602.19128) | Co-evolving world model for optimization-intent search; CUDA and Triton | [Code](https://github.com/caoshiyi/K-Search) |
 | 2026 | [CUDA-Harness](https://arxiv.org/abs/2609.00058) | Natural-language-to-CUDA generation, synthesis-based verification and adaptive refinement | — |
+| 2026 | [JustGoal](https://arxiv.org/abs/2610.36434) **†** | Goal-only general-purpose agent baseline on B200; builds its own evaluation loop without predefined kernel-specific workflows | [Code](https://github.com/OpenBMB/JustGoal) |
+| 2026 | [KernelSeek — Ask, Don’t Equip](https://arxiv.org/abs/2611.03517) **†** | Question-driven CUDA optimization; human guidance distilled into a reusable question bank applied by the agent | — |
 
 #### Multi-Agent
 
@@ -127,6 +138,7 @@ The four categories below follow Section 5.1 and Table 5 of the survey. They con
 | 2026 | [KEET](https://arxiv.org/abs/2605.04467) | LLM agents that explain GPU profiling evidence | — |
 | 2026 | [KernelArc](https://arxiv.org/abs/2608.17071) | Multi-agent exploration across CUDA, PTX, Triton, CuTe and library configurations | — |
 | 2026 | [HIERA](https://arxiv.org/abs/2608.21157) | Workload-aware planning across CUDA implementation spaces | — |
+| 2026 | [CompoundingKernel](https://arxiv.org/abs/2611.19230) **†** | LLM-controlled parallel search over an external archive of correct kernels and their lineages; SOL-ExecBench evaluation on B200 | — |
 
 #### Training-Based
 
@@ -139,6 +151,7 @@ The four categories below follow Section 5.1 and Table 5 of the survey. They con
 | 2026 | [SparseRL](https://proceedings.iclr.cc/paper_files/paper/2026/file/32400dbdd8b99abe47a49e43dcb1fcf5-Paper-Conference.pdf) | Pretrained models and reinforcement learning for sparse CUDA generation | — |
 | 2026 | [CUDA Agent](https://arxiv.org/abs/2602.24286) | Large-scale agentic reinforcement learning for CUDA kernel generation | [Project](https://cuda-agent.github.io/) |
 | 2026 | [LEAP](https://arxiv.org/abs/2608.01804) | Adaptive pruning to reduce environment-feedback cost in kernel-generation RL | — |
+| 2026 | [KernelMosaic](https://arxiv.org/abs/2611.14604) **†** | Curated CUDA tasks, verified solutions and iterative development trajectories; supervised training with execution-grounded trajectory data | — |
 
 #### Structured CUDA Abstractions
 
@@ -166,7 +179,7 @@ The four categories below follow Section 5.1 and Table 5 of the survey. They con
 | 2025 | [PRAGMA](https://arxiv.org/abs/2511.06345) | Profiling-reasoned multi-agent kernel optimization | — |
 | 2025 | [TritonForge](https://arxiv.org/abs/2512.09196) | Profiling-guided agentic Triton refinement | — |
 | 2026 | [KernelAgent](https://pytorch.org/blog/kernelagent-hardware-guided-gpu-kernel-optimization-via-multi-agent-orchestration/) | Hardware-guided profiling, diagnosis and multi-agent Triton optimization | [Code](https://github.com/meta-pytorch/KernelAgent) |
-| 2026 | [KernelOPT](https://arxiv.org/abs/2609.30059) | Dispatch-aware agentic search over Triton, Helion and compiled-model rewrites | — |
+| 2026 | [KernelOPT](https://arxiv.org/abs/2609.30059) | Profiling-guided optimization of compiler artifacts, Triton and Helion kernels; multi-stage numerical validation and end-to-end performance gating; revised November 19 | [Code](https://github.com/TorchedHat/KernelOPT) |
 | 2026 | [AI as a Compiler](https://arxiv.org/abs/2609.36800) | Agentic Triton-to-PTX compilation without the Triton compiler | — |
 
 #### Training-Based
@@ -179,6 +192,12 @@ The four categories below follow Section 5.1 and Table 5 of the survey. They con
 | 2025 | [QiMeng-Kernel (MTMC)](https://arxiv.org/abs/2511.20100) | Macro-level strategy learning and incremental micro-level implementation | [Code](https://github.com/QiMeng-IPRC/QiMeng-Kernel) |
 | 2026 | [Dr. Kernel](https://arxiv.org/abs/2602.05885) | Multi-turn RL, profiling-based rewards and the KernelGYM environment | [Code / environment](https://github.com/hkust-nlp/KernelGYM) |
 
+#### Compiler and Schedule Optimization
+
+| Year | Work | Focus | Resources |
+|---|---|---|---|
+| 2026 | [How to Train Your Little Dragon](https://arxiv.org/abs/2610.20980) **†** | SFT and reinforcement learning for an 8B model that constructs and refines TVM MetaSchedule optimization scripts | — |
+
 ### 3. Optimization for Alternative Accelerators
 
 #### AMD GPUs and ROCm/HIP
@@ -189,6 +208,7 @@ The four categories below follow Section 5.1 and Table 5 of the survey. They con
 | 2025 | [SwizzlePerf](https://arxiv.org/abs/2508.20258) | Hardware-aware swizzling policies for locality and cache behavior | — |
 | 2026 | [ARGUS](https://arxiv.org/abs/2604.18616v1) | Data-flow invariants and static feedback for a tile-based Pythonic DSL | — |
 | 2026 | [AsmEvo](https://arxiv.org/abs/2608.20711) | AMDGCN assembly optimization with empirical functional-equivalence checks | — |
+| 2026 | [AMDKernelVault](https://arxiv.org/abs/2609.12471) **†** | Execution-verified HIP/Triton corpus, agentic generation pipelines, and supervised / execution-aware RL training on AMD GPUs | [Code](https://github.com/AMD-AGI/hip_kernel_llm_lab) · [Dataset](https://huggingface.co/datasets/amd/AIG-Datasets) |
 
 #### Ascend and NPU Backends
 
@@ -196,6 +216,8 @@ The four categories below follow Section 5.1 and Table 5 of the survey. They con
 |---|---|---|---|
 | 2026 | [AscendKernelGen](https://arxiv.org/abs/2601.07160) | AscendC training with Ascend-CoT and NPUKernelBench | [Benchmark](https://github.com/weich97/NPUKernelBench) · [Models](https://huggingface.co/AscendKernelGen) |
 | 2026 | [SAGE — From Experience to Expertise](https://arxiv.org/abs/2609.35568) | Adoption-aware experience reuse for data-scarce NPU kernel synthesis | — |
+| 2026 | [ATRL](https://arxiv.org/abs/2610.23950) **†** | Compaction-aware, segment-level reinforcement learning for long-horizon Ascend Triton kernel generation | — |
+| 2026 | [Learning a New AI Accelerator: FuriosaAI RNGD Case Study](https://arxiv.org/abs/2610.38329) **†** | Multi-agent design-tree search with self-built DSL knowledge, hardware microbenchmarks and compiler-derived legality rules | — |
 
 #### Intel GPUs and Other Accelerators
 
@@ -213,6 +235,10 @@ The four categories below follow Section 5.1 and Table 5 of the survey. They con
 | 2025 | [KForge](https://arxiv.org/abs/2511.13274) | Cooperating generation and profiling agents targeting CUDA and Apple Metal | — |
 | 2025 | [GPU Kernel Optimization Beyond Full Builds](https://arxiv.org/abs/2512.22147) | Minimal executable programs for CUDA/HIP optimization outside full application builds | — |
 | 2026 | [Kernel-Smith](https://arxiv.org/abs/2603.28342) | Evolutionary search and post-training across Triton and MACA backends | — |
+| 2026 | [TileCas](https://arxiv.org/abs/2610.14740) **†** | Cross-level diagnosis, abstraction scheduling and heterogeneous search trees across TileLang, Ascend C and HIP | [Code](https://github.com/TongmingLAIC/tilecas) |
+| 2026 | [LEKA / EdgeKernelBench](https://arxiv.org/abs/2610.24648) **†** | Layered IR agents coordinate computation, scheduling and memory optimization across heterogeneous edge backends; benchmark listed above | — |
+| 2026 | [Evolving Agent Teams](https://arxiv.org/abs/2610.36848) **†** | Supervisor-driven team restructuring with persistent experience; kernel and serving experiments across NVIDIA, AMD and Apple silicon | [Code](https://github.com/caoshiyi/EAT) |
+| 2026 | [ForgeKernel](https://arxiv.org/abs/2611.04998) **†** | Hardware-validated knowledge accumulation and continued kernel architecture evolution; NVIDIA and Ascend targets | [Code / kernels](https://github.com/OpenBMB/ForgeKernel) |
 
 #### Multi-Backend Optimization
 
@@ -224,6 +250,26 @@ The four categories below follow Section 5.1 and Table 5 of the survey. They con
 | 2026 | [KLineage](https://arxiv.org/abs/2605.28213v1) | Verified optimization skills recovered from expert kernel lineages | [Code](https://github.com/ict-agent/klineage) |
 | 2026 | [daVinci-kernel](https://arxiv.org/abs/2606.16497) | Joint RL for skill selection, kernel optimization and skill summarization | — |
 | 2026 | [KernelZero](https://arxiv.org/abs/2609.33074) | Co-evolving task proposer and coder with separate CUDA and Triton models | — |
+| 2026 | [Atrex-Kernel-Agent](https://arxiv.org/abs/2607.14541) **†** | Profile-driven measure–revise search, optimization dropout and a layered knowledge base for production kernels; paired with Atrex-Bench | [Agent](https://github.com/alibaba/atrex-kernel-agent) |
+| 2026 | [DuoDiscover](https://arxiv.org/abs/2610.17184) **†** | Co-discovers optimization targets and fast proxy evaluators; fidelity checks and coordinated search over GPU/TPU kernels and larger software systems | — |
+| 2026 | [Together Compiler](https://arxiv.org/abs/2611.14681) **†** | Continual agentic optimization of inference forward passes using a tiered persistent engine and parallelism cost model | [Technical report](https://www.together.ai/blog/together-compiler-continual-compilation-for-ai-inference) |
+
+## Verification and Profiling Tools
+
+These additions support kernel-generation and optimization workflows. They are listed separately from kernel optimizers because their primary contributions are correctness assurance and performance evidence.
+
+| Year | Work | Focus | Resources |
+|---|---|---|---|
+| 2026 | [LARK](https://arxiv.org/abs/2611.02028) **†** | Lean 4 verification of functional and memory-behavior equivalence against PyTorch references under exact arithmetic; verified segmentation and agent-generated proofs | — |
+| 2026 | [Warpline](https://arxiv.org/abs/2611.04331) **†** | Automatic binary-level tracing aligned with hardware profiler data; provides warp-level evidence for agentic optimization without source instrumentation or recompilation | — |
+
+LARK’s guarantees are relative to its formal semantics and exact-arithmetic assumptions; they do not establish general floating-point equivalence. Instrumented profiling results should be assessed for measurement overhead and perturbation.
+
+## Empirical Studies
+
+| Year | Work | Focus | Resources |
+|---|---|---|---|
+| 2026 | [Correct First, Fast Second](https://arxiv.org/abs/2611.12079) **†** | Controlled comparison of prompting, profiling-guided prompting, iterative refinement and multi-agent interaction with a fixed local 7B model on 30 KernelBench tasks on V100 | — |
 
 ## Evaluation Dimensions
 
@@ -241,6 +287,14 @@ The survey compares evaluation practices along seven dimensions:
 
 Reported speedups should be read together with hardware, baseline, input configuration, measurement protocol and optimization budget. Kernel runtime and the cost of discovering that kernel are separate evaluation targets.
 
+The repository additions further motivate:
+
+- **Matched agent baselines:** compare specialized harnesses with general-purpose or goal-only agents using the same base model, task scope and optimization budget.
+- **Long-horizon accounting:** report token use, wall time, GPU time and valid measurement throughput, including failed candidates and restarts.
+- **Knowledge-transfer evaluation:** measure whether reused skills improve held-out attempts, including regressions and unsuccessful source attempts.
+- **Production validation:** assess assembled-model behavior and end-to-end performance across relevant shapes, dtypes and serving phases.
+- **Explicit correctness contracts:** distinguish test-based numerical checks, formal guarantees and their assumptions; keep evaluator integrity separate from candidate optimization.
+
 ## Research Roadmap
 
 Section 6 identifies complementary directions for advancing the field:
@@ -249,6 +303,8 @@ Section 6 identifies complementary directions for advancing the field:
 - **Reusable human expertise:** organize optimization strategies into skills with explicit preconditions and validate their applicability through compilation, testing and measurement.
 - **Integration with established optimization:** combine LLM reasoning with auto-tuning, schedule search, compiler transformations, polyhedral analysis and structured kernel abstractions.
 - **Kernel-specific code models:** improve execution-semantic understanding, performance-aware generation and hardware-aware cost modeling.
+
+Subsequent repository additions also highlight persistent knowledge and architecture evolution, adaptive agent organization, formal verification, and reliable high-throughput evaluation as directions for future research.
 
 ## Related Surveys and Background
 
@@ -295,7 +351,7 @@ For a new entry, include its title, first public availability date, paper or fir
 
 ## Citation
 
-If this repository or survey is useful for your research, please cite the survey. The entry below describes the current revised manuscript.
+If this repository or survey is useful for your research, please cite the survey. The entry below describes the survey manuscript; the living README also contains later repository additions.
 
 ```bibtex
 @misc{li2026dlkernel,
