@@ -4,7 +4,7 @@ A curated companion to **Recent Advances in Deep Learning Kernel Optimization Us
 
 This repository catalogs LLM-based deep learning kernel generation and optimization: evaluation benchmarks, single-agent and multi-agent systems, training-based methods, and research directions across CUDA, high-level kernel DSLs and alternative accelerators.
 
-**[Survey PDF](./Recent%20Advances%20in%20Deep%20Learning%20Kernel%20OptimizationUsing%20Large%20Language%20Models.pdf)** · **[Published Kernel Atlas](https://luckily268.github.io/kernel-atlas/)** · **[Updated Atlas source](./docs/)** · **[Contributing](./CONTRIBUTING.md)**
+**[Survey PDF](./Recent%20Advances%20in%20Deep%20Learning%20Kernel%20OptimizationUsing%20Large%20Language%20Models.pdf)** · **[Kernel Atlas — Interactive Literature Map](https://luckily268.github.io/Awesome-GPU-Kernel-Optimization/)** · **[Atlas source](./docs/)** · **[Contributing](./CONTRIBUTING.md)**
 
 **Living catalog updated:** December 1, 2026
 
