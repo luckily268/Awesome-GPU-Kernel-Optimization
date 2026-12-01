@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="GPU 内核生成与优化文献地图，包含综述快照和后续研究。" data-en-content="A literature map for GPU kernel generation and optimization, with the survey snapshot and ongoing additions.">
+<meta name="theme-color" content="#153f35"><title>Kernel Atlas · GPU 内核优化文献地图</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23153f35'/%3E%3Cpath d='M11 10v20m0-9 17-11M11 21l17 9' stroke='%23c9e6bc' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css"><script defer src="core.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to the literature map">跳到文献地图</a>
+<aside class="sidebar">
+<a class="brand" href="?" aria-label="Kernel Atlas 首页" data-en-aria-label="Kernel Atlas home"><span class="brand-symbol">K<span>↗</span></span><span>Kernel Atlas</span></a>
+<div class="workspace-label"><span class="live-dot"></span><span data-en="GPU kernel optimization">GPU 内核优化</span></div>
+<nav class="main-nav" aria-label="主视图" data-en-aria-label="Main views"><button data-view="map" class="nav-item active"><span>▦</span><span data-en="Literature map">文献地图</span><span class="nav-count" id="navCount">—</span></button><button data-view="timeline" class="nav-item"><span>◷</span><span data-en="Timeline">时间演化</span></button><button data-view="sources" class="nav-item"><span>▤</span><span data-en="Data & evidence">数据与依据</span></button></nav>
+<div class="filter-heading"><span data-en="FILTER STUDIES">筛选研究</span><button id="resetFilters" class="text-button" data-en="Reset">重置</button></div>
+<button type="button" class="mobile-filters-toggle" id="mobileFiltersToggle" aria-expanded="false" aria-controls="filterForm" data-en="Study filters">文献筛选</button>
+<form id="filterForm">
+<fieldset><legend><span class="legend-title" data-en="Optimization controller">优化控制器</span><span data-en="Select multiple">可多选</span></legend><div id="controllerFilters"></div></fieldset>
+<fieldset><legend data-en="Year">年份</legend><div id="yearFilters" class="year-options"></div></fieldset>
+<fieldset><legend data-en="Study role">研究角色</legend><div id="roleFilters"></div></fieldset>
+<fieldset><legend data-en="Evidence source">证据来源</legend><div id="evidenceFilters"></div></fieldset>
+</form>
+<div class="sidebar-note"><a href="https://github.com/luckily268/Awesome-GPU-Kernel-Optimization" data-en="Catalog on GitHub ↗">在 GitHub 查看文献目录 ↗</a></div>
+</aside>
+<div class="shell">
+<header class="topbar"><div><span class="breadcrumb">Kernel Atlas</span><span class="slash">/</span><strong id="breadcrumbView">文献地图</strong></div><div class="top-meta"><label class="language-control" for="languageSelect"><span aria-hidden="true">◎</span><span class="sr-only" data-en="Display language">显示语言</span><select id="languageSelect" aria-label="显示语言" data-en-aria-label="Display language"><option value="zh">中文</option><option value="en">English</option></select></label><span class="snapshot"><span data-en="Catalog updated">目录更新</span><time id="catalogDate"></time></span></div></header>
+<main id="main" tabindex="-1">
+<section class="hero"><div><div class="eyebrow"><span></span> LLM-BASED KERNEL OPTIMIZATION</div><h1><span class="headline-lead" data-en="GPU kernel">GPU 内核优化</span><span data-en="research atlas">研究文献地图</span></h1><p data-en="Explore methods, benchmarks, and evaluation tools across hardware and programming targets.">按硬件和编程目标查找优化方法、基准和工具。</p></div><div class="hero-stats"><div class="big-stat"><strong id="totalCount">—</strong><span data-en="unique records">总条目</span></div><div class="small-stats"><div><strong id="surveyCount">—</strong><span data-en="survey snapshot">综述快照</span></div><div><strong id="updateCount">—</strong><span data-en="catalog additions">网站补充</span></div></div></div></section>
+<div class="evidence-banner"><span class="evidence-symbol" aria-hidden="true">i</span><p id="evidenceIntro" data-en="Loading catalog…">正在读取文献目录…</p><button data-view="sources"><span data-en="About the data">查看数据说明</span><span>↗</span></button></div>
+<section class="category-section" aria-label="按目标类别筛选" data-en-aria-label="Filter by target family"><div class="section-top"><h2 data-en="Research targets">研究目标</h2><span data-en="Choose a family to explore its methods and evaluation">选择一个类别，探索它的方法与评估</span><button class="text-button" id="allCategories" data-en="All families">全部类别</button></div><div class="category-grid" id="categories"></div></section>
+<section class="explorer">
+<div class="explorer-heading"><div class="view-tabs" role="tablist" aria-label="文献浏览视图" data-en-aria-label="Literature views"><button id="mapTab" data-view="map" role="tab" aria-selected="true" data-en="Literature map">文献地图</button><button id="timelineTab" data-view="timeline" role="tab" aria-selected="false" data-en="Timeline">时间演化</button><button id="sourcesTab" data-view="sources" role="tab" aria-selected="false" data-en="Data & evidence">数据与依据</button></div><div class="result-info"><span class="live-dot"></span><span id="resultCount" role="status" aria-live="polite"></span></div></div>
+<div class="scope-tabs" id="scopeTabs" role="group" aria-label="目录范围" data-en-aria-label="Catalog scope"></div>
+<div id="queryControls" class="query-controls"><label class="search"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="searchInput" type="search" placeholder="搜索研究、语言、benchmark 或优化机制…" data-en-placeholder="Search studies, languages, benchmarks or mechanisms…" aria-label="搜索研究" data-en-aria-label="Search studies"><kbd>/</kbd></label><label class="sort-label"><span data-en="Sort">排序</span><select id="sortSelect" aria-label="研究排序" data-en-aria-label="Sort studies"><option value="latest" data-en="Date · newest first">时间 · 由新到旧</option><option value="earliest" data-en="Date · oldest first">时间 · 由旧到新</option><option value="name" data-en="Name · A–Z">名称 · A–Z</option></select></label><button id="exportButton" class="export-button" title="导出当前筛选结果为 JSON" data-en-title="Export filtered studies as JSON"><span>↓</span><span data-en="Export">导出</span></button></div>
+<div id="activeFilters" class="active-filters" aria-label="当前筛选条件" data-en-aria-label="Active filters"></div>
+<div id="content" aria-live="polite"><div class="loading" data-en="Preparing the literature map…">正在整理文献地图…</div></div>
+</section>
+<footer><strong>Kernel Atlas</strong><span data-en="Survey search cutoff: 2026-10-10">综述检索截止日期为 2026-10-10</span></footer>
+</main>
+</div>
+<dialog id="studyDialog" aria-labelledby="detailTitle"><div class="dialog-top"><span>STUDY DETAILS <span class="dialog-divider">/</span><span data-en="Research record">研究档案</span></span><button id="detailLanguage" class="detail-language" aria-label="将研究详情切换为英文">English</button><button id="closeDialog" aria-label="关闭研究详情" data-en-aria-label="Close study details">×</button></div><div id="detailContent"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><div class="noscript">文献筛选需要启用 JavaScript。 / Enable JavaScript to filter studies.</div></noscript>
+</body></html>
