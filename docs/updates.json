@@ -1,0 +1,1423 @@
+{
+  "updated": "2026-12-01",
+  "cutoff": "2026-10-10",
+  "items": [
+    {
+      "id": "arxiv-2611-40607",
+      "scope": "updates",
+      "postCutoff": true,
+      "name": "Tolerance Thresholds in Kernel Optimization",
+      "title": "Understanding the Impact of Tolerance Threshold in Automated GPU Kernel Optimization",
+      "authors": [
+        "Zirui Wang",
+        "Yunbo Ni",
+        "Jinjie Liu",
+        "Chijin Zhou",
+        "Shaohua Li"
+      ],
+      "year": 2026,
+      "month": 11,
+      "date": "2026-11-30",
+      "firstDate": "2026-11-30",
+      "dateBasis": "arXiv v1 提交日期",
+      "category": "cuda",
+      "controllers": [],
+      "artifact": "CUDA kernels from CUDA-L1 and KernelBench",
+      "benchmarks": [
+        "13 real-world models",
+        "Controlled numerical perturbations"
+      ],
+      "summary": "将公开的优化 CUDA 内核集成到 13 个实际模型中，并用受控扰动研究容差内数值偏差如何影响端到端输出和准确率。",
+      "rationale": "以优化后的 CUDA 内核为对象，实证比较内核级正确性和模型级行为。",
+      "roles": [
+        "study"
+      ],
+      "evidence": "publisher",
+      "pages": [],
+      "original": null,
+      "notes": [],
+      "citation": "Zirui Wang, Yunbo Ni, Jinjie Liu, Chijin Zhou, Shaohua Li. 2026. Understanding the Impact of Tolerance Threshold in Automated GPU Kernel Optimization. arXiv:2611.40607v1.",
+      "url": "https://arxiv.org/abs/2611.40607v1",
+      "resources": [],
+      "en": {
+        "summary": "Replaces kernels in 13 real-world models and uses controlled perturbations to measure how tolerance-approved discrepancies affect end-to-end outputs and accuracy.",
+        "rationale": "The empirical evaluation compares kernel-level correctness with model-level behavior for optimized CUDA implementations.",
+        "artifact": "CUDA kernels from CUDA-L1 and KernelBench",
+        "benchmarks": [
+          "13 real-world models",
+          "Controlled numerical perturbations"
+        ],
+        "dateBasis": "arXiv v1 submission date",
+        "notes": []
+      }
+    },
+    {
+      "id": "arxiv-2611-38125",
+      "scope": "updates",
+      "postCutoff": true,
+      "name": "KernelQuest",
+      "title": "Red-Teaming the Reward: A Verifier and Benchmark for Triton Kernel Optimization Agents",
+      "authors": [
+        "Pouya Shiri",
+        "Seyed Abbas Hosseini"
+      ],
+      "year": 2026,
+      "month": 11,
+      "date": "2026-11-27",
+      "firstDate": "2026-11-27",
+      "dateBasis": "arXiv v1 提交日期",
+      "category": "dsl",
+      "controllers": [],
+      "artifact": "Triton",
+      "benchmarks": [
+        "KernelQuest, 100 tasks across 21 task families"
+      ],
+      "summary": "为 100 道 Triton 优化任务提供正确性验证器和经验证的性能目标，用于评估内核优化智能体。",
+      "rationale": "同时贡献 Triton 专用任务集与验证工具。",
+      "roles": [
+        "benchmark",
+        "tool"
+      ],
+      "evidence": "publisher",
+      "pages": [],
+      "original": null,
+      "notes": [
+        "此处记录论文的 arXiv v1 日期。Turing 于 2026-09-08 公开介绍该基准。"
+      ],
+      "citation": "Pouya Shiri, Seyed Abbas Hosseini. 2026. Red-Teaming the Reward: A Verifier and Benchmark for Triton Kernel Optimization Agents. arXiv:2611.38125v1.",
+      "url": "https://arxiv.org/abs/2611.38125v1",
+      "resources": [
+        {
+          "label": "Project announcement",
+          "url": "https://www.turing.com/blog/kernelquest-benchmark-ai-agents-triton-kernels"
+        }
+      ],
+      "en": {
+        "summary": "Provides a correctness verifier and 100 Triton tasks with certified performance targets for evaluating kernel optimization agents.",
+        "rationale": "The work contributes both a Triton task suite and a verifier.",
+        "notes": [
+          "The date is for the paper’s arXiv v1 submission. Turing publicly introduced the benchmark on September 8, 2026."
+        ],
+        "artifact": "Triton",
+        "benchmarks": [
+          "KernelQuest, 100 tasks across 21 task families"
+        ],
+        "dateBasis": "arXiv v1 submission date"
+      }
+    },
+    {
+      "id": "arxiv-2611-32975",
+      "scope": "updates",
+      "postCutoff": true,
+      "name": "LLMs for Roofline Arithmetic Intensity",
+      "title": "Estimating GPU Roofline Arithmetic Intensity with Off-the-Shelf LLMs and Compiler Artifacts",
+      "authors": [
+        "Gregory Bolet",
+        "Giorgis Georgakoudis",
+        "Konstantinos Parasyris",
+        "Harshitha Menon",
+        "Niranjan Hasabnis",
+        "Kirk W. Cameron",
+        "Gal Oren"
+      ],
+      "year": 2026,
+      "month": 11,
+      "date": "2026-11-24",
+      "firstDate": "2026-11-24",
+      "dateBasis": "arXiv v1 提交日期",
+      "category": "cross",
+      "controllers": [],
+      "artifact": "CUDA / HIP / OpenMP / OpenCL compiler artifacts",
+      "benchmarks": [
+        "179 combinations across five kernel families and four GPUs"
+      ],
+      "summary": "比较纯源码、编译产物和代理分析三种设置，评估 LLM 在不运行目标工作负载时估计算术强度和判断性能瓶颈的能力。",
+      "rationale": "覆盖 NVIDIA、AMD GPU 和四种并行运行时，研究重点是性能诊断。",
+      "roles": [
+        "study"
+      ],
+      "evidence": "publisher",
+      "pages": [],
+      "original": null,
+      "notes": [],
+      "citation": "Gregory Bolet, Giorgis Georgakoudis, Konstantinos Parasyris, Harshitha Menon, Niranjan Hasabnis, Kirk W. Cameron, Gal Oren. 2026. Estimating GPU Roofline Arithmetic Intensity with Off-the-Shelf LLMs and Compiler Artifacts. arXiv:2611.32975v1.",
+      "url": "https://arxiv.org/abs/2611.32975v1",
+      "resources": [],
+      "en": {
+        "summary": "Evaluates whether LLMs can use source code and compiler artifacts to estimate arithmetic intensity and classify GPU bottlenecks without executing the target workload.",
+        "rationale": "The performance diagnosis study spans NVIDIA and AMD GPUs and four parallel runtimes.",
+        "artifact": "CUDA / HIP / OpenMP / OpenCL compiler artifacts",
+        "benchmarks": [
+          "179 combinations across five kernel families and four GPUs"
+        ],
+        "dateBasis": "arXiv v1 submission date",
+        "notes": []
+      }
+    },
+    {
+      "id": "arxiv-2611-19230",
+      "scope": "updates",
+      "postCutoff": true,
+      "name": "CompoundingKernel",
+      "title": "CompoundingKernel: Self-Improving from Zero to First",
+      "authors": [
+        "Qian Qu",
+        "Hongyang Wang",
+        "Wenbo Chen",
+        "Yichuan Li",
+        "Jingguo Liu",
+        "Xian Li",
+        "Xuan Wang",
+        "Ruochen Wen",
+        "Leo Fan",
+        "Yiming Yan",
+        "Zheshen Wang",
+        "Benoit Dumoulin"
+      ],
+      "year": 2026,
+      "month": 11,
+      "date": "2026-11-14",
+      "firstDate": "2026-11-14",
+      "dateBasis": "arXiv v1 提交日期",
+      "category": "cuda",
+      "controllers": [
+        "multi"
+      ],
+      "artifact": "CUDA / NVIDIA B200",
+      "benchmarks": [
+        "SOL-ExecBench"
+      ],
+      "summary": "由 LLM 控制器根据外部存档中的正确内核和演化谱系，为并行子智能体分配搜索方向。",
+      "rationale": "在 NVIDIA B200 上评估控制器与并行子智能体的协作。",
+      "roles": [
+        "method"
+      ],
+      "evidence": "publisher",
+      "pages": [],
+      "original": null,
+      "notes": [],
+      "citation": "Qian Qu, Hongyang Wang, Wenbo Chen, Yichuan Li, Jingguo Liu, Xian Li, Xuan Wang, Ruochen Wen, Leo Fan, Yiming Yan, Zheshen Wang, Benoit Dumoulin. 2026. CompoundingKernel: Self-Improving from Zero to First. arXiv:2611.19230v1.",
+      "url": "https://arxiv.org/abs/2611.19230v1",
+      "resources": [
+        {
+          "label": "Project / kernels",
+          "url": "https://huggingface.co/spaces/QianQu/CompoundingKernel-Explorer"
+        }
+      ],
+      "en": {
+        "summary": "An LLM controller assigns parallel search directions using an external archive of correct kernels and their lineages, evaluated on SOL-ExecBench.",
+        "rationale": "The controller directs parallel kernel-search agents on NVIDIA B200.",
+        "artifact": "CUDA / NVIDIA B200",
+        "benchmarks": [
+          "SOL-ExecBench"
+        ],
+        "dateBasis": "arXiv v1 submission date",
+        "notes": []
+      }
+    },
+    {
+      "id": "arxiv-2611-17621",
+      "scope": "updates",
+      "postCutoff": true,
+      "name": "AscendGYM",
+      "title": "AscendGYM: A Cost-Aware Kernel Optimization Benchmark for Real-World Workloads on Ascend NPUs",
+      "authors": [
+        "Bingwei Zhang",
+        "Jing Li",
+        "Amir Abdullin",
+        "Sihang Chen",
+        "Xin Chen",
+        "Liangjun Feng",
+        "Yingmeng Gao",
+        "Tao Guo",
+        "Junjie Huang",
+        "Dongfang Li",
+        "Zhanglian Lin",
+        "Jiajun Liu",
+        "Zekun Liu",
+        "Zhengxuan Lu",
+        "Xiaodong Luo",
+        "Jian Meng",
+        "Ivan Nosov",
+        "Linyuan Qiu",
+        "Weijian Sun",
+        "Wanrui Yan",
+        "Binfan Zheng",
+        "Zhicheng Zhou",
+        "Baotian Hu",
+        "Min Zhang",
+        "Haizhou Li",
+        "Zhiquan Luo"
+      ],
+      "year": 2026,
+      "month": 11,
+      "date": "2026-11-13",
+      "firstDate": "2026-11-13",
+      "dateBasis": "arXiv v1 提交日期",
+      "category": "alt",
+      "controllers": [],
+      "artifact": "Ascend NPU kernels",
+      "benchmarks": [
+        "AscendGYM"
+      ],
+      "summary": "提供 48 个分为三级难度的 Ascend 内核，以真实训练和推理中的形状与数据类型构造测试，用 Speedup-Token Score 衡量加速效果和 token 开销。",
+      "rationale": "主要评估 Ascend NPU 上模型及智能体框架的内核优化能力。",
+      "roles": [
+        "benchmark"
+      ],
+      "evidence": "publisher",
+      "pages": [],
+      "original": null,
+      "notes": [],
+      "citation": "Bingwei Zhang, Jing Li, Amir Abdullin, Sihang Chen, Xin Chen, Liangjun Feng, Yingmeng Gao, Tao Guo, Junjie Huang, Dongfang Li, Zhanglian Lin, Jiajun Liu, Zekun Liu, Zhengxuan Lu, Xiaodong Luo, Jian Meng, Ivan Nosov, Linyuan Qiu, Weijian Sun, Wanrui Yan, Binfan Zheng, Zhicheng Zhou, Baotian Hu, Min Zhang, Haizhou Li, Zhiquan Luo. 2026. AscendGYM: A Cost-Aware Kernel Optimization Benchmark for Real-World Workloads on Ascend NPUs. arXiv:2611.17621v1.",
+      "url": "https://arxiv.org/abs/2611.17621v1",
+      "resources": [
+        {
+          "label": "Code / benchmark",
+          "url": "https://github.com/SLAI-AITP/AscendGYM"
+        }
+      ],
+      "en": {
+        "summary": "Evaluates models and agent harnesses on 48 Ascend kernels with real-workload input configurations and a speedup-versus-token-cost metric.",
+        "rationale": "Its experimental environment and workloads target Ascend NPUs.",
+        "artifact": "Ascend NPU kernels",
+        "benchmarks": [
+          "AscendGYM"
+        ],
+        "dateBasis": "arXiv v1 submission date",
+        "notes": []
+      }
+    },
+    {
+      "id": "arxiv-2611-18754",
+      "scope": "updates",
+      "postCutoff": true,
+      "name": "KernelArmor",
+      "title": "KernelArmor: End-to-End Agentic System for Establishing Memory and Thread Safety for CUDA",
+      "authors": [
+        "Bodhisatwa Chatterjee",
+        "Mohamed Tarek Ibn Zaid",
+        "Sana Damani",
+        "Siva Kumar Sastry Hari",
+        "Christos Kozyrakis"
+      ],
+      "year": 2026,
+      "month": 11,
+      "date": "2026-11-11",
+      "firstDate": "2026-11-11",
+      "dateBasis": "arXiv v1 提交日期",
+      "category": "cuda",
+      "controllers": [],
+      "artifact": "CUDA C++ / formal verification",
+      "benchmarks": [
+        "Production CUDA kernels",
+        "Agentic optimization trajectories"
+      ],
+      "summary": "结合 LLM 生成的标注与 SMT 验证器，在明确契约下验证 CUDA 内核的内存安全和线程安全。",
+      "rationale": "主要贡献是用于优化流程的 CUDA 安全验证工具。",
+      "roles": [
+        "tool"
+      ],
+      "evidence": "publisher",
+      "pages": [],
+      "original": null,
+      "notes": [],
+      "citation": "Bodhisatwa Chatterjee, Mohamed Tarek Ibn Zaid, Sana Damani, Siva Kumar Sastry Hari, Christos Kozyrakis. 2026. KernelArmor: End-to-End Agentic System for Establishing Memory and Thread Safety for CUDA. arXiv:2611.18754v1.",
+      "url": "https://arxiv.org/abs/2611.18754v1",
+      "resources": [],
+      "en": {
+        "summary": "Pairs LLM-generated annotations with an SMT verifier to check CUDA memory and thread safety under explicit contracts.",
+        "rationale": "Its primary contribution is CUDA safety verification for optimization workflows.",
+        "artifact": "CUDA C++ / formal verification",
+        "benchmarks": [
+          "Production CUDA kernels",
+          "Agentic optimization trajectories"
+        ],
+        "dateBasis": "arXiv v1 submission date",
+        "notes": []
+      }
+    },
+    {
+      "id": "arxiv-2611-14604",
+      "scope": "updates",
+      "postCutoff": true,
+      "name": "KernelMosaic",
+      "title": "KernelMosaic: An Open Dataset and Agentic Framework for CUDA Kernel Generation",
+      "authors": [
+        "Ningyuan Xi",
+        "Yuhang Lai",
+        "Ning Miao"
+      ],
+      "year": 2026,
+      "month": 11,
+      "date": "2026-11-10",
+      "firstDate": "2026-11-10",
+      "dateBasis": "arXiv v1 提交日期",
+      "category": "cuda",
+      "controllers": [
+        "training"
+      ],
+      "artifact": "CUDA C++",
+      "benchmarks": [
+        "KernelBench"
+      ],
+      "summary": "整理多种 CUDA 任务、经过执行验证的答案和迭代开发轨迹，用这些轨迹监督微调代码模型。",
+      "rationale": "以数据构造和监督微调为主要贡献。",
+      "roles": [
+        "method"
+      ],
+      "evidence": "publisher",
+      "pages": [],
+      "original": null,
+      "notes": [],
+      "citation": "Ningyuan Xi, Yuhang Lai, Ning Miao. 2026. KernelMosaic: An Open Dataset and Agentic Framework for CUDA Kernel Generation. arXiv:2611.14604v1.",
+      "url": "https://arxiv.org/abs/2611.14604v1",
+      "resources": [],
+      "en": {
+        "summary": "Curates diverse CUDA tasks with execution-verified solutions and refinement trajectories, then uses this supervision to fine-tune a code model.",
+        "rationale": "Its core contribution is training data and supervised fine-tuning for CUDA kernel generation.",
+        "artifact": "CUDA C++",
+        "benchmarks": [
+          "KernelBench"
+        ],
+        "dateBasis": "arXiv v1 submission date",
+        "notes": []
+      }
+    },
+    {
+      "id": "arxiv-2611-14681",
+      "scope": "updates",
+      "postCutoff": true,
+      "name": "Together Compiler",
+      "title": "Together Compiler: Continual Compilation for AI Inference",
+      "authors": [
+        "Reyna Abhyankar",
+        "Dylan Lim",
+        "Drew Wadsworth",
+        "Venkata Hasith Vattikuti",
+        "YuTong Julia Zhang",
+        "Jung Hwan Heo",
+        "Taeksang Kim",
+        "Kesavan Ramakrishnan",
+        "Evangelene Stanley",
+        "Xinyu Fang",
+        "Daniel Y. Fu",
+        "Simran Arora"
+      ],
+      "year": 2026,
+      "month": 11,
+      "date": "2026-11-10",
+      "firstDate": "2026-11-10",
+      "dateBasis": "arXiv v1 提交日期",
+      "category": "cross",
+      "controllers": [
+        "single"
+      ],
+      "artifact": "Inference forward passes / GPU serving",
+      "benchmarks": [
+        "InferenceX"
+      ],
+      "summary": "持续优化推理前向计算，用分层常驻引擎降低启动开销，并通过并行配置成本模型提供搜索起点。",
+      "rationale": "优化范围覆盖完整推理前向过程，实验跨硬件平台。",
+      "roles": [
+        "method"
+      ],
+      "evidence": "publisher",
+      "pages": [],
+      "original": null,
+      "notes": [],
+      "citation": "Reyna Abhyankar, Dylan Lim, Drew Wadsworth, Venkata Hasith Vattikuti, YuTong Julia Zhang, Jung Hwan Heo, Taeksang Kim, Kesavan Ramakrishnan, Evangelene Stanley, Xinyu Fang, Daniel Y. Fu, Simran Arora. 2026. Together Compiler: Continual Compilation for AI Inference. arXiv:2611.14681v1.",
+      "url": "https://arxiv.org/abs/2611.14681v1",
+      "resources": [
+        {
+          "label": "Technical report",
+          "url": "https://www.together.ai/blog/together-compiler-continual-compilation-for-ai-inference"
+        }
+      ],
+      "en": {
+        "summary": "Uses a tiered persistent engine and a parallelism cost model to support continual agentic optimization of inference forward passes.",
+        "rationale": "Its target is the full inference forward pass across evaluated serving platforms.",
+        "artifact": "Inference forward passes / GPU serving",
+        "benchmarks": [
+          "InferenceX"
+        ],
+        "dateBasis": "arXiv v1 submission date",
+        "notes": []
+      }
+    },
+    {
+      "id": "arxiv-2611-12079",
+      "scope": "updates",
+      "postCutoff": true,
+      "name": "Correct First, Fast Second",
+      "title": "Correct First, Fast Second: What a Local 7B Code Model Can and Cannot Do for GPU Kernel Optimization",
+      "authors": [
+        "Jui-Chien Tsou",
+        "Po-Yi Wu"
+      ],
+      "year": 2026,
+      "month": 11,
+      "date": "2026-11-09",
+      "firstDate": "2026-11-09",
+      "dateBasis": "arXiv v1 提交日期",
+      "category": "cuda",
+      "controllers": [
+        "single",
+        "multi"
+      ],
+      "artifact": "CUDA / NVIDIA V100",
+      "benchmarks": [
+        "KernelBench Levels 1–3"
+      ],
+      "summary": "在 30 个 KernelBench 任务上固定同一个本地 7B 模型，比较零样本提示、profiling 引导、多轮修正和多智能体策略。",
+      "rationale": "在固定模型和硬件的条件下比较 CUDA 内核生成的交互策略。",
+      "roles": [
+        "study"
+      ],
+      "evidence": "publisher",
+      "pages": [],
+      "original": null,
+      "notes": [],
+      "citation": "Jui-Chien Tsou, Po-Yi Wu. 2026. Correct First, Fast Second: What a Local 7B Code Model Can and Cannot Do for GPU Kernel Optimization. arXiv:2611.12079v1.",
+      "url": "https://arxiv.org/abs/2611.12079v1",
+      "resources": [],
+      "en": {
+        "summary": "Compares prompting, profiling guidance, iterative refinement, and a multi-agent loop for one local 7B model on 30 KernelBench tasks.",
+        "rationale": "The study compares several interaction strategies under a fixed model and NVIDIA V100.",
+        "artifact": "CUDA / NVIDIA V100",
+        "benchmarks": [
+          "KernelBench Levels 1–3"
+        ],
+        "dateBasis": "arXiv v1 submission date",
+        "notes": []
+      }
+    },
+    {
+      "id": "arxiv-2611-04998",
+      "scope": "updates",
+      "postCutoff": true,
+      "name": "ForgeKernel",
+      "title": "ForgeKernel: Self-Evolving Kernels Catching and Surpassing Experts and Agents",
+      "authors": [
+        "Yaojian Chen",
+        "Dazhi Peng",
+        "Yiyun Zheng",
+        "Zhui Zhu",
+        "Shengye Xiang",
+        "Leshan Li",
+        "Zhen Li",
+        "Xianglong Deng",
+        "Haojun Sun",
+        "Qingfeng He",
+        "Shangzhan Li",
+        "Yifei Shen",
+        "Lin Gan",
+        "Yuxuan Li",
+        "Xu Han",
+        "Zhiyuan Liu"
+      ],
+      "year": 2026,
+      "month": 11,
+      "date": "2026-11-03",
+      "firstDate": "2026-11-03",
+      "dateBasis": "arXiv v1 提交日期",
+      "category": "cross",
+      "controllers": [
+        "multi"
+      ],
+      "artifact": "NVIDIA Hopper / Blackwell and Ascend",
+      "benchmarks": [
+        "CANN-Bench",
+        "SOL-ExecBench"
+      ],
+      "summary": "将经硬件验证的优化决策转化为可复用知识，并把已验证内核作为后续优化的起点，以便继续改进其架构。",
+      "rationale": "在 NVIDIA GPU 和 Ascend NPU 上评估持续内核优化。",
+      "roles": [
+        "method"
+      ],
+      "evidence": "publisher",
+      "pages": [],
+      "original": null,
+      "notes": [],
+      "citation": "Yaojian Chen, Dazhi Peng, Yiyun Zheng, Zhui Zhu, Shengye Xiang, Leshan Li, Zhen Li, Xianglong Deng, Haojun Sun, Qingfeng He, Shangzhan Li, Yifei Shen, Lin Gan, Yuxuan Li, Xu Han, Zhiyuan Liu. 2026. ForgeKernel: Self-Evolving Kernels Catching and Surpassing Experts and Agents. arXiv:2611.04998v1.",
+      "url": "https://arxiv.org/abs/2611.04998v1",
+      "resources": [
+        {
+          "label": "Code / kernels",
+          "url": "https://github.com/OpenBMB/ForgeKernel"
+        }
+      ],
+      "en": {
+        "summary": "Distills hardware-validated design decisions into reusable knowledge and carries validated kernels forward as references for further architectural changes.",
+        "rationale": "The method is evaluated on both NVIDIA GPUs and Ascend NPUs.",
+        "artifact": "NVIDIA Hopper / Blackwell and Ascend",
+        "benchmarks": [
+          "CANN-Bench",
+          "SOL-ExecBench"
+        ],
+        "dateBasis": "arXiv v1 submission date",
+        "notes": []
+      }
+    },
+    {
+      "id": "arxiv-2611-04331",
+      "scope": "updates",
+      "postCutoff": true,
+      "name": "Warpline",
+      "title": "Warpline: Binary-Level Tracing and Unified Evidence for Agentic GPU Kernel Optimization",
+      "authors": [
+        "Junyu Yin",
+        "Vinod Grover",
+        "Keren Zhou"
+      ],
+      "year": 2026,
+      "month": 11,
+      "date": "2026-11-03",
+      "firstDate": "2026-11-03",
+      "dateBasis": "arXiv v1 提交日期",
+      "category": "cuda",
+      "controllers": [],
+      "artifact": "NVIDIA B200 / Triton / CuTe DSL / CUDA C++",
+      "benchmarks": [
+        "SOL-ExecBench"
+      ],
+      "summary": "自动对 GPU 二进制插桩，将 warp 级轨迹与硬件 profiler 数据对齐，为智能体提供逐轮优化所需的性能证据。",
+      "rationale": "以 NVIDIA 二进制为分析目标，可供不同内核语言和智能体使用。",
+      "roles": [
+        "tool"
+      ],
+      "evidence": "publisher",
+      "pages": [],
+      "original": null,
+      "notes": [],
+      "citation": "Junyu Yin, Vinod Grover, Keren Zhou. 2026. Warpline: Binary-Level Tracing and Unified Evidence for Agentic GPU Kernel Optimization. arXiv:2611.04331v1.",
+      "url": "https://arxiv.org/abs/2611.04331v1",
+      "resources": [],
+      "en": {
+        "summary": "Automatically instruments GPU binaries and aligns warp-level traces with hardware profiler data so optimization agents can inspect each revision.",
+        "rationale": "The binary tracer targets NVIDIA GPUs and supports several source languages.",
+        "artifact": "NVIDIA B200 / Triton / CuTe DSL / CUDA C++",
+        "benchmarks": [
+          "SOL-ExecBench"
+        ],
+        "dateBasis": "arXiv v1 submission date",
+        "notes": []
+      }
+    },
+    {
+      "id": "arxiv-2611-03517",
+      "scope": "updates",
+      "postCutoff": true,
+      "name": "KernelSeek",
+      "title": "Ask, Don't Equip: Question-Driven Coding Agents for Deep Kernel Optimization",
+      "authors": [
+        "Gabriele Oliaro",
+        "Jaeseong Lee",
+        "Zhaoyuan Su",
+        "Sreeram Vennam",
+        "Zhihao Jia",
+        "Samyam Rajbhandari"
+      ],
+      "year": 2026,
+      "month": 11,
+      "date": "2026-11-02",
+      "firstDate": "2026-11-02",
+      "dateBasis": "arXiv v1 提交日期",
+      "category": "cuda",
+      "controllers": [
+        "single"
+      ],
+      "artifact": "CUDA / Hopper / Blackwell",
+      "benchmarks": [
+        "FlashAttention"
+      ],
+      "summary": "以人类在关键决策点提出的问题为起点，形成可复用的问题库，指导通用智能体改进 Hopper 和 Blackwell 上的 CUDA 内核。",
+      "rationale": "问题引导单智能体优化现有 CUDA 内核。",
+      "roles": [
+        "method"
+      ],
+      "evidence": "publisher",
+      "pages": [],
+      "original": null,
+      "notes": [],
+      "citation": "Gabriele Oliaro, Jaeseong Lee, Zhaoyuan Su, Sreeram Vennam, Zhihao Jia, Samyam Rajbhandari. 2026. Ask, Don't Equip: Question-Driven Coding Agents for Deep Kernel Optimization. arXiv:2611.03517v1.",
+      "url": "https://arxiv.org/abs/2611.03517v1",
+      "resources": [],
+      "en": {
+        "summary": "Uses human questions at decision points to build a reusable question bank that guides a general-purpose agent in optimizing CUDA kernels.",
+        "rationale": "The question-driven controller optimizes existing CUDA kernels on Hopper and Blackwell.",
+        "artifact": "CUDA / Hopper / Blackwell",
+        "benchmarks": [
+          "FlashAttention"
+        ],
+        "dateBasis": "arXiv v1 submission date",
+        "notes": []
+      }
+    },
+    {
+      "id": "arxiv-2611-02028",
+      "scope": "updates",
+      "postCutoff": true,
+      "name": "LARK",
+      "title": "LARK: Lean-Assisted Reasoning for LLM-Generated GPU Kernels",
+      "authors": [
+        "Zixi Zhang",
+        "Jiayi Nie",
+        "Haoran Wu",
+        "Yujie Yan",
+        "Yann Herklotz",
+        "Rika Antonova",
+        "Robert Mullins",
+        "Yiren Zhao",
+        "George A. Constantinides",
+        "Jianyi Cheng"
+      ],
+      "year": 2026,
+      "month": 11,
+      "date": "2026-11-01",
+      "firstDate": "2026-11-01",
+      "dateBasis": "arXiv v1 提交日期",
+      "category": "cross",
+      "controllers": [
+        "multi"
+      ],
+      "artifact": "CUDA / PTX / HIP / Lean 4",
+      "benchmarks": [
+        "KernelCraft GPU tasks",
+        "Production LLM-serving kernels"
+      ],
+      "summary": "用 Lean 4 证明 GPU 内核和 PyTorch 参考实现的功能与内存行为等价，先验证分段，再由智能体生成分段证明。",
+      "rationale": "验证框架覆盖 CUDA、PTX 和 HIP，等价结论采用精确算术假设。",
+      "roles": [
+        "tool"
+      ],
+      "evidence": "publisher",
+      "pages": [],
+      "original": null,
+      "notes": [],
+      "citation": "Zixi Zhang, Jiayi Nie, Haoran Wu, Yujie Yan, Yann Herklotz, Rika Antonova, Robert Mullins, Yiren Zhao, George A. Constantinides, Jianyi Cheng. 2026. LARK: Lean-Assisted Reasoning for LLM-Generated GPU Kernels. arXiv:2611.02028v1.",
+      "url": "https://arxiv.org/abs/2611.02028v1",
+      "resources": [],
+      "en": {
+        "summary": "Uses Lean 4 for functional and memory-behavior equivalence against PyTorch references under exact arithmetic, with verified segmentation and agent-generated proofs.",
+        "rationale": "The formal verifier supports CUDA, PTX, and HIP and establishes equivalence under an exact-arithmetic model.",
+        "artifact": "CUDA / PTX / HIP / Lean 4",
+        "benchmarks": [
+          "KernelCraft GPU tasks",
+          "Production LLM-serving kernels"
+        ],
+        "dateBasis": "arXiv v1 submission date",
+        "notes": []
+      }
+    },
+    {
+      "id": "arxiv-2610-38329",
+      "scope": "updates",
+      "postCutoff": true,
+      "name": "Learning a New AI Accelerator",
+      "title": "A Case Study of a Multi-Agent Kernel-Optimization Loop That Learns a New AI Accelerator",
+      "authors": [
+        "Byonggon Chun"
+      ],
+      "year": 2026,
+      "month": 10,
+      "date": "2026-10-28",
+      "firstDate": "2026-10-28",
+      "dateBasis": "arXiv v1 提交日期",
+      "category": "unseen",
+      "controllers": [
+        "multi"
+      ],
+      "artifact": "FuriosaAI RNGD / Rust DSL",
+      "benchmarks": [
+        "Gemma-4-12B decode kernels"
+      ],
+      "summary": "多智能体利用自建 DSL 知识、硬件微基准和编译器反馈在设计树中搜索，在 FuriosaAI RNGD 上优化三个解码内核。",
+      "rationale": "主要研究如何适应文档和设备资源都有限的新加速器。",
+      "roles": [
+        "method"
+      ],
+      "evidence": "publisher",
+      "pages": [],
+      "original": null,
+      "notes": [],
+      "citation": "Byonggon Chun. 2026. A Case Study of a Multi-Agent Kernel-Optimization Loop That Learns a New AI Accelerator. arXiv:2610.38329v1.",
+      "url": "https://arxiv.org/abs/2610.38329v1",
+      "resources": [
+        {
+          "label": "Prompts / measurement tools",
+          "url": "https://github.com/bgchun-fs/multi-agent-kernel-gen-loop"
+        }
+      ],
+      "en": {
+        "summary": "Uses role-based design-tree search, device microbenchmarks, and compiler-derived rules to optimize three decode kernels on FuriosaAI RNGD.",
+        "rationale": "It studies adapting to a sparsely documented accelerator and its Rust DSL.",
+        "artifact": "FuriosaAI RNGD / Rust DSL",
+        "benchmarks": [
+          "Gemma-4-12B decode kernels"
+        ],
+        "dateBasis": "arXiv v1 submission date",
+        "notes": []
+      }
+    },
+    {
+      "id": "arxiv-2610-36848",
+      "scope": "updates",
+      "postCutoff": true,
+      "name": "Evolving Agent Teams",
+      "title": "Evolving Agent Teams",
+      "authors": [
+        "Shiyi Cao",
+        "Ziming Mao",
+        "Dacheng Li",
+        "Joseph E. Gonzalez",
+        "Ion Stoica"
+      ],
+      "year": 2026,
+      "month": 10,
+      "date": "2026-10-27",
+      "firstDate": "2026-10-27",
+      "dateBasis": "arXiv v1 提交日期",
+      "category": "cross",
+      "controllers": [
+        "multi"
+      ],
+      "artifact": "CUDA / AMD GPU / Apple silicon",
+      "benchmarks": [
+        "FlashInfer-Bench",
+        "KDA prefill"
+      ],
+      "summary": "监督智能体在团队陷入局部最优时重组队伍，并利用持久文件记录经验，评估涵盖 NVIDIA、AMD 和 Apple 平台。",
+      "rationale": "同一多智能体框架在多个硬件生态和实际工作负载上评估。",
+      "roles": [
+        "method"
+      ],
+      "evidence": "publisher",
+      "pages": [],
+      "original": null,
+      "notes": [],
+      "citation": "Shiyi Cao, Ziming Mao, Dacheng Li, Joseph E. Gonzalez, Ion Stoica. 2026. Evolving Agent Teams. arXiv:2610.36848v1.",
+      "url": "https://arxiv.org/abs/2610.36848v1",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/caoshiyi/EAT"
+        }
+      ],
+      "en": {
+        "summary": "A supervisor restructures agent teams when search stalls and uses persistent experience to improve kernels and serving across NVIDIA, AMD, and Apple hardware.",
+        "rationale": "The agent framework is evaluated across multiple hardware ecosystems.",
+        "artifact": "CUDA / AMD GPU / Apple silicon",
+        "benchmarks": [
+          "FlashInfer-Bench",
+          "KDA prefill"
+        ],
+        "dateBasis": "arXiv v1 submission date",
+        "notes": []
+      }
+    },
+    {
+      "id": "arxiv-2610-36434",
+      "scope": "updates",
+      "postCutoff": true,
+      "name": "JustGoal",
+      "title": "JustGoal: With Only a Goal, the AI Baseline Is Above the Expert Kernels",
+      "authors": [
+        "Yaojian Chen",
+        "Dazhi Peng",
+        "Zhui Zhu",
+        "Leshan Li",
+        "Haojun Sun",
+        "Yiyun Zheng",
+        "Qingfeng He",
+        "Shangzhan Li",
+        "Xianglong Deng",
+        "Yifei Shen",
+        "Shengye Xiang",
+        "Zhen Li",
+        "Lin Gan",
+        "Yuxuan Li",
+        "Xu Han",
+        "Zhiyuan Liu"
+      ],
+      "year": 2026,
+      "month": 10,
+      "date": "2026-10-27",
+      "firstDate": "2026-10-27",
+      "dateBasis": "arXiv v1 提交日期",
+      "category": "cuda",
+      "controllers": [
+        "single"
+      ],
+      "artifact": "CUDA / NVIDIA B200",
+      "benchmarks": [
+        "10 GPU operators"
+      ],
+      "summary": "给通用代码智能体提供优化目标和约束，由它在 B200 上自行构建评估流程，作为衡量专用内核优化框架收益的对照。",
+      "rationale": "以通用单智能体研究 NVIDIA CUDA 内核的优化基线。",
+      "roles": [
+        "method"
+      ],
+      "evidence": "publisher",
+      "pages": [],
+      "original": null,
+      "notes": [],
+      "citation": "Yaojian Chen, Dazhi Peng, Zhui Zhu, Leshan Li, Haojun Sun, Yiyun Zheng, Qingfeng He, Shangzhan Li, Xianglong Deng, Yifei Shen, Shengye Xiang, Zhen Li, Lin Gan, Yuxuan Li, Xu Han, Zhiyuan Liu. 2026. JustGoal: With Only a Goal, the AI Baseline Is Above the Expert Kernels. arXiv:2610.36434v1.",
+      "url": "https://arxiv.org/abs/2610.36434v1",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/OpenBMB/JustGoal"
+        }
+      ],
+      "en": {
+        "summary": "Evaluates a goal-only general-purpose coding agent on B200 that constructs its own evaluation loop, providing a baseline for specialized kernel harnesses.",
+        "rationale": "A general-purpose agent drives the NVIDIA CUDA optimization experiments.",
+        "artifact": "CUDA / NVIDIA B200",
+        "benchmarks": [
+          "10 GPU operators"
+        ],
+        "dateBasis": "arXiv v1 submission date",
+        "notes": []
+      }
+    },
+    {
+      "id": "arxiv-2610-29171",
+      "scope": "updates",
+      "postCutoff": true,
+      "name": "TrainBridge",
+      "title": "TrainBridge: Agentic NPU Training Optimization Guided by GPU Compilation Evidence",
+      "authors": [
+        "Yupeng Chen",
+        "Kunxiang Zhao",
+        "Xingjian Wang",
+        "Yue Zhao",
+        "Yijing Wu",
+        "Ye Liu",
+        "Kai Li",
+        "Congliang Chen",
+        "Ruoyu Sun"
+      ],
+      "year": 2026,
+      "month": 10,
+      "date": "2026-10-21",
+      "firstDate": "2026-10-21",
+      "dateBasis": "arXiv v1 提交日期",
+      "category": "alt",
+      "controllers": [
+        "unknown"
+      ],
+      "artifact": "PyTorch training programs on Ascend NPUs",
+      "benchmarks": [
+        "LLM pretraining",
+        "Image classification",
+        "Vision-language training",
+        "Modded-NanoGPT"
+      ],
+      "summary": "从 GPU 编译结果提取算子融合等优化意图，指导 Ascend NPU 训练程序改写，再依据目标硬件的性能分析迭代优化。",
+      "rationale": "以 Ascend NPU 训练为主要目标，涵盖算子融合和更广的训练程序改写。",
+      "roles": [
+        "method"
+      ],
+      "evidence": "publisher",
+      "pages": [],
+      "original": null,
+      "notes": [],
+      "citation": "Yupeng Chen, Kunxiang Zhao, Xingjian Wang, Yue Zhao, Yijing Wu, Ye Liu, Kai Li, Congliang Chen, Ruoyu Sun. 2026. TrainBridge: Agentic NPU Training Optimization Guided by GPU Compilation Evidence. arXiv:2610.29171v1.",
+      "url": "https://arxiv.org/abs/2610.29171v1",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/YChen-zzz/TrainBridge"
+        }
+      ],
+      "en": {
+        "summary": "Extracts optimization intent such as fusion from GPU compilation evidence and refines Ascend NPU training program rewrites with target-side profiling.",
+        "rationale": "The target is Ascend NPU training, including operator fusion and broader program rewrites.",
+        "artifact": "PyTorch training programs on Ascend NPUs",
+        "benchmarks": [
+          "LLM pretraining",
+          "Image classification",
+          "Vision-language training",
+          "Modded-NanoGPT"
+        ],
+        "dateBasis": "arXiv v1 submission date",
+        "notes": []
+      }
+    },
+    {
+      "id": "arxiv-2610-24648",
+      "scope": "updates",
+      "postCutoff": true,
+      "name": "EdgeKernelBench / LEKA",
+      "title": "EdgeKernelBench: Unified LLM-Driven Kernel Generation for Edge Backends",
+      "authors": [
+        "Yuhua Zheng",
+        "Xueyi Chen",
+        "Xinze Zou",
+        "Xin Li",
+        "Haoji Hu",
+        "Huan Wang"
+      ],
+      "year": 2026,
+      "month": 10,
+      "date": "2026-10-17",
+      "firstDate": "2026-10-17",
+      "dateBasis": "arXiv v1 提交日期",
+      "category": "cross",
+      "controllers": [
+        "multi"
+      ],
+      "artifact": "Unified IR / TVM",
+      "benchmarks": [
+        "EdgeKernelBench"
+      ],
+      "summary": "用统一中间表示评估异构边缘后端上的算子和紧凑模型图，同时提出通过分层中间表示组织优化的 LEKA 智能体。",
+      "rationale": "同一论文提出跨边缘硬件的 benchmark 和优化方法。",
+      "roles": [
+        "benchmark",
+        "method"
+      ],
+      "evidence": "publisher",
+      "pages": [],
+      "original": null,
+      "notes": [],
+      "citation": "Yuhua Zheng, Xueyi Chen, Xinze Zou, Xin Li, Haoji Hu, Huan Wang. 2026. EdgeKernelBench: Unified LLM-Driven Kernel Generation for Edge Backends. arXiv:2610.24648v1.",
+      "url": "https://arxiv.org/abs/2610.24648v1",
+      "resources": [],
+      "en": {
+        "summary": "Benchmarks kernel generation from individual operators to compact graphs across edge backends using a unified IR, and presents the layered LEKA agent.",
+        "rationale": "The paper introduces both a benchmark and an optimization method across edge backends.",
+        "artifact": "Unified IR / TVM",
+        "benchmarks": [
+          "EdgeKernelBench"
+        ],
+        "dateBasis": "arXiv v1 submission date",
+        "notes": []
+      }
+    },
+    {
+      "id": "arxiv-2610-20980",
+      "scope": "updates",
+      "postCutoff": true,
+      "name": "How to Train Your Little Dragon",
+      "title": "How to Train Your Little Dragon: Teaching a Small Language Model to Construct and Refine GPU Optimization Scripts",
+      "authors": [
+        "Annabelle Sujun Tang",
+        "Wei Tang",
+        "Songyao Jiang",
+        "Tianhui Li",
+        "Shengzhe Xu",
+        "Jiin Woo",
+        "Kaan Ozkara",
+        "Youngsuk Park",
+        "Zhen Jia",
+        "Hadi Esmaeilzadeh"
+      ],
+      "year": 2026,
+      "month": 10,
+      "date": "2026-10-14",
+      "firstDate": "2026-10-14",
+      "dateBasis": "arXiv v1 提交日期",
+      "category": "dsl",
+      "controllers": [
+        "training"
+      ],
+      "artifact": "TVM MetaSchedule",
+      "benchmarks": [
+        "TVM MetaSchedule workload suite"
+      ],
+      "summary": "以 TVM MetaSchedule 的搜索轨迹构造训练数据，通过监督微调和强化学习训练 8B 模型直接生成并改进优化脚本。",
+      "rationale": "生成的是编译器变换脚本，属于高级优化抽象。",
+      "roles": [
+        "method"
+      ],
+      "evidence": "publisher",
+      "pages": [],
+      "original": null,
+      "notes": [],
+      "citation": "Annabelle Sujun Tang, Wei Tang, Songyao Jiang, Tianhui Li, Shengzhe Xu, Jiin Woo, Kaan Ozkara, Youngsuk Park, Zhen Jia, Hadi Esmaeilzadeh. 2026. How to Train Your Little Dragon: Teaching a Small Language Model to Construct and Refine GPU Optimization Scripts. arXiv:2610.20980v1.",
+      "url": "https://arxiv.org/abs/2610.20980v1",
+      "resources": [],
+      "en": {
+        "summary": "Trains an 8B model with supervised fine-tuning and reinforcement learning to construct and refine TVM MetaSchedule optimization scripts.",
+        "rationale": "The generated artifacts are compiler schedules at a high-level optimization abstraction.",
+        "artifact": "TVM MetaSchedule",
+        "benchmarks": [
+          "TVM MetaSchedule workload suite"
+        ],
+        "dateBasis": "arXiv v1 submission date",
+        "notes": []
+      }
+    },
+    {
+      "id": "arxiv-2610-17184",
+      "scope": "updates",
+      "postCutoff": true,
+      "name": "DuoDiscover",
+      "title": "DuoDiscover: Scaling Autonomous Discovery Beyond the Evaluation Bottleneck",
+      "authors": [
+        "Shubham Agarwal",
+        "Akshat Gupta",
+        "Mike Heddes",
+        "Dilara Soylu",
+        "Rui Meng",
+        "Patrick Tser Jern Kon",
+        "Jiefeng Chen",
+        "Mert Cemri",
+        "Shu Liu",
+        "Abe Gonzalez",
+        "Akanksha Jain",
+        "Bhavana Dalvi Mishra",
+        "Linfeng Song",
+        "Vilobh Meshram",
+        "Xiangru Tang",
+        "Jinsung Yoon",
+        "Aditya Parameswaran",
+        "Ion Stoica",
+        "Vahab Mirrokni",
+        "Burak Gokturk",
+        "Parthasarathy Ranganathan",
+        "Tomas Pfister",
+        "Nanyun Peng",
+        "Chun-Liang Li"
+      ],
+      "year": 2026,
+      "month": 10,
+      "date": "2026-10-12",
+      "firstDate": "2026-10-12",
+      "dateBasis": "arXiv v1 提交日期",
+      "category": "cross",
+      "controllers": [
+        "multi"
+      ],
+      "artifact": "GPU / TPU kernels",
+      "benchmarks": [
+        "SOL-ExecBench",
+        "GPU and TPU kernel suites"
+      ],
+      "summary": "让多个工作智能体同时寻找优化目标与快速代理评估器，通过真实评估检查代理的排序是否失真。",
+      "rationale": "内核实验覆盖 GPU 与 TPU，也验证更大范围的软件系统优化。",
+      "roles": [
+        "method"
+      ],
+      "evidence": "publisher",
+      "pages": [],
+      "original": null,
+      "notes": [],
+      "citation": "Shubham Agarwal, Akshat Gupta, Mike Heddes, Dilara Soylu, Rui Meng, Patrick Tser Jern Kon, Jiefeng Chen, Mert Cemri, Shu Liu, Abe Gonzalez, Akanksha Jain, Bhavana Dalvi Mishra, Linfeng Song, Vilobh Meshram, Xiangru Tang, Jinsung Yoon, Aditya Parameswaran, Ion Stoica, Vahab Mirrokni, Burak Gokturk, Parthasarathy Ranganathan, Tomas Pfister, Nanyun Peng, Chun-Liang Li. 2026. DuoDiscover: Scaling Autonomous Discovery Beyond the Evaluation Bottleneck. arXiv:2610.17184v1.",
+      "url": "https://arxiv.org/abs/2610.17184v1",
+      "resources": [],
+      "en": {
+        "summary": "Workers jointly search for optimization targets and fast proxy evaluators, with fidelity checks against true evaluation on GPU/TPU kernels and larger systems.",
+        "rationale": "The kernel studies span both GPU and TPU suites.",
+        "artifact": "GPU / TPU kernels",
+        "benchmarks": [
+          "SOL-ExecBench",
+          "GPU and TPU kernel suites"
+        ],
+        "dateBasis": "arXiv v1 submission date",
+        "notes": []
+      }
+    },
+    {
+      "id": "arxiv-2610-14740",
+      "scope": "updates",
+      "postCutoff": false,
+      "name": "TileCas",
+      "title": "TileCas: Cascading Kernel Development Across Programming Abstractions",
+      "authors": [
+        "Xinyu Xiao",
+        "Zihe Song",
+        "Dezhi Ran",
+        "Wei Yang",
+        "Tao Xie"
+      ],
+      "year": 2026,
+      "month": 10,
+      "date": "2026-10-10",
+      "firstDate": "2026-10-10",
+      "dateBasis": "arXiv v1 提交日期",
+      "category": "cross",
+      "controllers": [
+        "unknown"
+      ],
+      "artifact": "TileLang / Ascend C / HIP",
+      "benchmarks": [
+        "KernelBench Level 3"
+      ],
+      "summary": "让代码智能体在多个可编辑抽象层之间切换，用跨层诊断和调度挑选后续优化的候选与表示。",
+      "rationale": "方法同时改变编程抽象和后端，可接入不同控制器。",
+      "roles": [
+        "method"
+      ],
+      "evidence": "publisher",
+      "pages": [],
+      "original": null,
+      "notes": [],
+      "citation": "Xinyu Xiao, Zihe Song, Dezhi Ran, Wei Yang, Tao Xie. 2026. TileCas: Cascading Kernel Development Across Programming Abstractions. arXiv:2610.14740v1.",
+      "url": "https://arxiv.org/abs/2610.14740v1",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/TongmingLAIC/tilecas"
+        }
+      ],
+      "en": {
+        "summary": "Lets coding agents move among editable kernel abstractions through cross-level diagnosis, abstraction scheduling, and a heterogeneous search tree.",
+        "rationale": "It is a cross-abstraction and cross-backend framework evaluated with different coding agents.",
+        "artifact": "TileLang / Ascend C / HIP",
+        "benchmarks": [
+          "KernelBench Level 3"
+        ],
+        "dateBasis": "arXiv v1 submission date",
+        "notes": []
+      }
+    },
+    {
+      "id": "arxiv-2610-23950",
+      "scope": "updates",
+      "postCutoff": false,
+      "name": "ATRL",
+      "title": "Compaction-Aware Reinforcement Learning For Ascend Triton Kernel Generation",
+      "authors": [
+        "Chuansai Zhou",
+        "Yanlin Liu",
+        "Bingning Huang",
+        "Shidi Xi",
+        "Chao Huang",
+        "Boxing Chen",
+        "Mingming Zhu",
+        "Guanghuan Fang",
+        "Ben Feng",
+        "Zongzuo Wang"
+      ],
+      "year": 2026,
+      "month": 10,
+      "date": "2026-10-09",
+      "firstDate": "2026-10-09",
+      "dateBasis": "arXiv v1 提交日期",
+      "category": "alt",
+      "controllers": [
+        "training"
+      ],
+      "artifact": "Ascend Triton",
+      "benchmarks": [
+        "NPUKernelBench",
+        "KernelBench"
+      ],
+      "summary": "设计适应上下文压缩的分段强化学习目标，并在 Ascend Triton 内核的多轮生成中结合编译、正确性和 profiling 反馈。",
+      "rationale": "训练与验证的主要目标是 Ascend NPU。",
+      "roles": [
+        "method"
+      ],
+      "evidence": "publisher",
+      "pages": [],
+      "original": null,
+      "notes": [],
+      "citation": "Chuansai Zhou, Yanlin Liu, Bingning Huang, Shidi Xi, Chao Huang, Boxing Chen, Mingming Zhu, Guanghuan Fang, Ben Feng, Zongzuo Wang. 2026. Compaction-Aware Reinforcement Learning For Ascend Triton Kernel Generation. arXiv:2610.23950v1.",
+      "url": "https://arxiv.org/abs/2610.23950v1",
+      "resources": [],
+      "en": {
+        "summary": "Introduces a compaction-aware, segment-level RL objective for long-horizon Ascend Triton kernel generation with compiler, correctness, and profiler feedback.",
+        "rationale": "The training harness and experimental evaluation target Ascend NPUs.",
+        "artifact": "Ascend Triton",
+        "benchmarks": [
+          "NPUKernelBench",
+          "KernelBench"
+        ],
+        "dateBasis": "arXiv v1 submission date",
+        "notes": []
+      }
+    },
+    {
+      "id": "arxiv-2610-05014",
+      "scope": "updates",
+      "postCutoff": false,
+      "name": "MetaKernelBench",
+      "title": "MetaKernelBench: Measuring GPU Kernel Knowledge Transfer Beyond Code",
+      "authors": [
+        "Xueyi Chen",
+        "Shiyu Liu",
+        "Xin Jin",
+        "Yuhua Zheng",
+        "Xin Li",
+        "Haolei Bai",
+        "Junhan Zhu",
+        "Huan Wang"
+      ],
+      "year": 2026,
+      "month": 10,
+      "date": "2026-10-04",
+      "firstDate": "2026-10-04",
+      "dateBasis": "arXiv v1 提交日期",
+      "category": "dsl",
+      "controllers": [],
+      "artifact": "CuTe DSL / TIRx",
+      "benchmarks": [
+        "MetaKernelBench"
+      ],
+      "summary": "以 74 道成对任务测量优化经验在 CuTe DSL 与 TIRx 之间的迁移，比较相同任务和预算下的正确性与端到端耗时。",
+      "rationale": "关注不同内核 DSL 中的同题迁移。",
+      "roles": [
+        "benchmark"
+      ],
+      "evidence": "publisher",
+      "pages": [],
+      "original": null,
+      "notes": [],
+      "citation": "Xueyi Chen, Shiyu Liu, Xin Jin, Yuhua Zheng, Xin Li, Haolei Bai, Junhan Zhu, Huan Wang. 2026. MetaKernelBench: Measuring GPU Kernel Knowledge Transfer Beyond Code. arXiv:2610.05014v1.",
+      "url": "https://arxiv.org/abs/2610.05014v1",
+      "resources": [],
+      "en": {
+        "summary": "Measures whether a distilled optimization skill transfers between CuTe DSL and TIRx using 74 paired tasks and matched per-attempt budgets.",
+        "rationale": "The paired benchmark focuses on knowledge transfer between kernel DSLs.",
+        "artifact": "CuTe DSL / TIRx",
+        "benchmarks": [
+          "MetaKernelBench"
+        ],
+        "dateBasis": "arXiv v1 submission date",
+        "notes": []
+      }
+    },
+    {
+      "id": "arxiv-2609-12471",
+      "scope": "updates",
+      "postCutoff": false,
+      "name": "AMDKernelVault",
+      "title": "AMDKernelVault: Large-Scale Datasets and Agentic Training for AMD GPU Kernel Optimization",
+      "authors": [
+        "Ji Liu",
+        "Saptarshi Majumder",
+        "Yiqing Huang",
+        "Wenwen Ouyang",
+        "Umang Pandey",
+        "Zeping Li",
+        "Chushi Chen",
+        "Zihao An",
+        "Puyuan Yang",
+        "Zekai Li",
+        "Sina Rafati",
+        "Ziqiong Liu",
+        "Pratik Prabhanjan Brahma",
+        "Dong Li",
+        "Zicheng Liu",
+        "Sharon Zhou",
+        "Emad Barsoum"
+      ],
+      "year": 2026,
+      "month": 9,
+      "date": "2026-09-11",
+      "firstDate": "2026-09-11",
+      "dateBasis": "arXiv v1 提交日期",
+      "category": "alt",
+      "controllers": [
+        "training"
+      ],
+      "artifact": "HIP / Triton / ROCm",
+      "benchmarks": [
+        "TritonBench-G",
+        "ROCmBench",
+        "PyTorch-to-HIP"
+      ],
+      "summary": "提供在 AMD GPU 上验证的 HIP 和 Triton 内核语料，配合智能体数据生成、监督微调和执行感知强化学习。",
+      "rationale": "语料、训练与评估均主要面向 AMD CDNA GPU。",
+      "roles": [
+        "method"
+      ],
+      "evidence": "publisher",
+      "pages": [],
+      "original": null,
+      "notes": [],
+      "citation": "Ji Liu, Saptarshi Majumder, Yiqing Huang, Wenwen Ouyang, Umang Pandey, Zeping Li, Chushi Chen, Zihao An, Puyuan Yang, Zekai Li, Sina Rafati, Ziqiong Liu, Pratik Prabhanjan Brahma, Dong Li, Zicheng Liu, Sharon Zhou, Emad Barsoum. 2026. AMDKernelVault: Large-Scale Datasets and Agentic Training for AMD GPU Kernel Optimization. arXiv:2609.12471v1.",
+      "url": "https://arxiv.org/abs/2609.12471v1",
+      "resources": [
+        {
+          "label": "Code",
+          "url": "https://github.com/AMD-AGI/hip_kernel_llm_lab"
+        },
+        {
+          "label": "Dataset",
+          "url": "https://huggingface.co/datasets/amd/AIG-Datasets"
+        }
+      ],
+      "en": {
+        "summary": "Builds an execution-verified HIP/Triton corpus with agentic generation pipelines, supervised fine-tuning, and execution-aware reinforcement learning.",
+        "rationale": "Its corpus, training environment, and evaluations focus on AMD CDNA GPUs.",
+        "artifact": "HIP / Triton / ROCm",
+        "benchmarks": [
+          "TritonBench-G",
+          "ROCmBench",
+          "PyTorch-to-HIP"
+        ],
+        "dateBasis": "arXiv v1 submission date",
+        "notes": []
+      }
+    },
+    {
+      "id": "arxiv-2607-14541",
+      "scope": "updates",
+      "postCutoff": false,
+      "name": "Atrex-Bench / Atrex-Kernel-Agent",
+      "title": "Are LLM-Generated GPU Kernels Production-Ready? A Trace-Driven Benchmark and Optimization Agent",
+      "authors": [
+        "Lingyun Yang",
+        "Yuxiao Wang",
+        "Shenghao Liang",
+        "Linfeng Yang",
+        "Daocheng Ying",
+        "Chunbo You",
+        "Rui Zhang",
+        "Luping Wang",
+        "Yinghao Yu",
+        "Guodong Yang",
+        "Liping Zhang"
+      ],
+      "year": 2026,
+      "month": 7,
+      "date": "2026-07-16",
+      "firstDate": "2026-07-16",
+      "dateBasis": "arXiv v1 提交日期",
+      "category": "cross",
+      "controllers": [
+        "single"
+      ],
+      "artifact": "Production GPU kernels / FlyDSL case study",
+      "benchmarks": [
+        "Atrex-Bench"
+      ],
+      "summary": "从线上推理轨迹中抽样 30 个算子和 440 种形状，按服务中实际消耗的 GPU 时间加权，并提出基于 profiling 的迭代优化智能体。",
+      "rationale": "评估和优化针对真实部署的内核，使用 survey 中生产向 benchmark 与多后端优化的归类。",
+      "roles": [
+        "benchmark",
+        "method"
+      ],
+      "evidence": "publisher",
+      "pages": [],
+      "original": null,
+      "notes": [],
+      "citation": "Lingyun Yang, Yuxiao Wang, Shenghao Liang, Linfeng Yang, Daocheng Ying, Chunbo You, Rui Zhang, Luping Wang, Yinghao Yu, Guodong Yang, Liping Zhang. 2026. Are LLM-Generated GPU Kernels Production-Ready? A Trace-Driven Benchmark and Optimization Agent. arXiv:2607.14541v1.",
+      "url": "https://arxiv.org/abs/2607.14541v1",
+      "resources": [
+        {
+          "label": "Benchmark",
+          "url": "https://github.com/alibaba/atrex-bench"
+        },
+        {
+          "label": "Agent",
+          "url": "https://github.com/alibaba/atrex-kernel-agent"
+        }
+      ],
+      "en": {
+        "summary": "Pairs a production-trace benchmark of 30 operators and 440 shapes with a profile-driven kernel optimization agent and serving-time-weighted evaluation.",
+        "rationale": "The work covers deployment-oriented kernel evaluation and optimization, including a FlyDSL case study.",
+        "artifact": "Production GPU kernels / FlyDSL case study",
+        "benchmarks": [
+          "Atrex-Bench"
+        ],
+        "dateBasis": "arXiv v1 submission date",
+        "notes": []
+      }
+    }
+  ]
+}

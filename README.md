@@ -4,9 +4,10 @@ A curated companion to **Recent Advances in Deep Learning Kernel Optimization Us
 
 This repository catalogs LLM-based deep learning kernel generation and optimization: evaluation benchmarks, single-agent and multi-agent systems, training-based methods, and research directions across CUDA, high-level kernel DSLs and alternative accelerators.
 
-**[Survey PDF](./Recent%20Advances%20in%20Deep%20Learning%20Kernel%20OptimizationUsing%20Large%20Language%20Models.pdf)** · **[Kernel Atlas — Interactive Literature Map](https://luckily268.github.io/kernel-atlas/)** · **[Contributing](./CONTRIBUTING.md)**
+**[Survey PDF](./Recent%20Advances%20in%20Deep%20Learning%20Kernel%20OptimizationUsing%20Large%20Language%20Models.pdf)** · **[Published Kernel Atlas](https://luckily268.github.io/kernel-atlas/)** · **[Updated Atlas source](./docs/)** · **[Contributing](./CONTRIBUTING.md)**
 
-**README updated:** November 24, 2026  
+**Living catalog updated:** December 1, 2026
+
 **Survey search cutoff:** October 10, 2026  
 **Survey study window:** February 1, 2025 – October 10, 2026, based on first public availability.
 
@@ -14,7 +15,7 @@ This repository catalogs LLM-based deep learning kernel generation and optimizat
 
 The linked survey includes **76 independent primary studies**: **70 scholarly papers/preprints and 6 standalone first-party technical studies**. Its catalog contains **16 benchmark studies** and **62 method studies**; AI CUDA Engineer / robust-kbench and AscendKernelGen / NPUKernelBench appear in both roles and are counted once in the 76-study corpus.
 
-This README is a living catalog. The November 24 update adds selected work appearing after the survey cutoff and earlier work absent from the previous README. These additions have not been incorporated into the linked survey PDF, replication package or interactive literature map; the corpus statistics above refer to the survey snapshot only. The repository update is not a new systematic-search cutoff.
+This README is a living catalog. The December 1 update adds five papers and brings the November 24 additions into the updated Atlas source. The Atlas has a 76-record survey snapshot and 25 catalog additions, including 20 with an arXiv v1 submission date after the survey cutoff. The survey PDF and replication package document the submitted review. The website additions come from ongoing curation.
 
 The survey addresses two research questions:
 
@@ -29,6 +30,7 @@ The roadmap combines their findings with established GPU optimization expertise,
 - For CUDA and high-level DSL methods, subcategories identify the primary methodological focus. Hardware and backend scope define the subcategories for alternative-accelerator and cross-platform methods. A training-based approach can also use multiple agents.
 - Years refer to the initial public release rather than a later conference publication. Original benchmark task counts describe the surveyed releases; added entries describe the linked releases and may change upstream.
 - Entries marked **†** were added in the November 24 repository update. This includes both post-cutoff work and earlier additions; the marker does not indicate publication date or inclusion in the survey corpus.
+- Entries marked **‡** were added in the December 1 update. Publication dates for the interactive catalog additions use arXiv v1 submission dates. KernelQuest's authors posted the paper in November after the benchmark's September announcement.
 - Work names link to papers, technical posts or official project pages. **Resources** provides identified first-party code, model, dataset or project links. A dash means no additional link is listed here; it does not establish that a project is closed source. A repository link alone does not imply that the full method is released.
 - Versioned links preserve surveyed names when later paper revisions change them, including KernelBand, ARGUS and KLineage. Distinct projects named **Kernel Foundry** and **KernelFoundry** are identified by author.
 
@@ -70,6 +72,7 @@ The six categories below retain the organization of Section 4.1 of the survey an
 | 2025 | [BackendBench](https://github.com/meta-pytorch/BackendBench) | PyTorch backend correctness and performance under practical operator workloads | [Code](https://github.com/meta-pytorch/BackendBench) |
 | 2026 | [KernelBenchX](https://arxiv.org/abs/2605.04956) | 176 tasks / 15 structural categories; correctness, robustness and hardware efficiency | [Code](https://github.com/BonnieW05/KernelBenchX) |
 | 2026 | [MetaKernelBench](https://arxiv.org/abs/2610.05014) **†** | 74 paired CuTe DSL/TIRx problems; measures same-problem cross-DSL transfer of distilled optimization skills under matched budgets | — |
+| 2026 | [KernelQuest](https://arxiv.org/abs/2611.38125v1) **‡** | A correctness verifier and 100 Triton optimization tasks with certified performance targets | [Project announcement](https://www.turing.com/blog/kernelquest-benchmark-ai-agents-triton-kernels) |
 
 ### Alternative Accelerator Benchmarks
 
@@ -217,6 +220,7 @@ The four categories below retain the organization of Section 5.1 and Table 5 of 
 | 2026 | [AscendKernelGen](https://arxiv.org/abs/2601.07160) | AscendC training with Ascend-CoT and NPUKernelBench | [Benchmark](https://github.com/weich97/NPUKernelBench) · [Models](https://huggingface.co/AscendKernelGen) |
 | 2026 | [SAGE — From Experience to Expertise](https://arxiv.org/abs/2609.35568) | Adoption-aware experience reuse for data-scarce NPU kernel synthesis | — |
 | 2026 | [ATRL](https://arxiv.org/abs/2610.23950) **†** | Compaction-aware, segment-level reinforcement learning for long-horizon Ascend Triton kernel generation | — |
+| 2026 | [TrainBridge](https://arxiv.org/abs/2610.29171v1) **‡** | Uses GPU compilation evidence to guide Ascend NPU training-program rewrites, then refines them with target-side profiling | [Code](https://github.com/YChen-zzz/TrainBridge) |
 | 2026 | [Learning a New AI Accelerator: FuriosaAI RNGD Case Study](https://arxiv.org/abs/2610.38329) **†** | Multi-agent design-tree search with self-built DSL knowledge, hardware microbenchmarks and compiler-derived legality rules | — |
 
 #### Intel GPUs and Other Accelerators
@@ -262,6 +266,7 @@ These additions support kernel-generation and optimization workflows. They are l
 |---|---|---|---|
 | 2026 | [LARK](https://arxiv.org/abs/2611.02028) **†** | Lean 4 verification of functional and memory-behavior equivalence against PyTorch references under exact arithmetic; verified segmentation and agent-generated proofs | — |
 | 2026 | [Warpline](https://arxiv.org/abs/2611.04331) **†** | Automatic binary-level tracing aligned with hardware profiler data; provides warp-level evidence for agentic optimization without source instrumentation or recompilation | — |
+| 2026 | [KernelArmor](https://arxiv.org/abs/2611.18754v1) **‡** | Combines LLM-generated annotations with an SMT verifier for CUDA memory and thread safety under explicit contracts | — |
 
 LARK’s guarantees are relative to its formal semantics and exact-arithmetic assumptions; they do not establish general floating-point equivalence. Instrumented profiling results should be assessed for measurement overhead and perturbation.
 
@@ -270,6 +275,8 @@ LARK’s guarantees are relative to its formal semantics and exact-arithmetic as
 | Year | Work | Focus | Resources |
 |---|---|---|---|
 | 2026 | [Correct First, Fast Second](https://arxiv.org/abs/2611.12079) **†** | Controlled comparison of prompting, profiling-guided prompting, iterative refinement and multi-agent interaction with a fixed local 7B model on 30 KernelBench tasks on V100 | — |
+| 2026 | [Understanding the Impact of Tolerance Threshold](https://arxiv.org/abs/2611.40607v1) **‡** | Studies how tolerance-approved numerical differences affect outputs and accuracy in 13 models using kernel replacement and controlled perturbations | — |
+| 2026 | [LLMs for Roofline Arithmetic Intensity](https://arxiv.org/abs/2611.32975v1) **‡** | Evaluates source and compiler artifacts as inputs for estimating arithmetic intensity and classifying bottlenecks without running the target workload | — |
 
 ## Evaluation Dimensions
 
